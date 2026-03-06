@@ -1,0 +1,130 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "KwiqTap",
+        "description": "<strong>This is an api doc for KwiqTap project API's.</strong>",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:4400/user/v1",
+            "description": "Local server"
+        }
+    ],
+    "security": [
+        {
+            "ApiKeyAuth": []
+        },
+        {
+            "DeviceId": []
+        },
+        {
+            "DeviceType": []
+        },
+        {
+            "DeviceToken": []
+        },
+        {
+            "AccessToken": []
+        }
+    ],
+    "paths": {
+        "/auth/generateSignupToken": {
+            "post": {
+                "$ref": "././user/auth_api/authApiPath.json#/components/generateSignupToken"
+            }
+        },
+        "/auth/resendOtp": {
+            "post": {
+                "$ref": "././user/auth_api/authApiPath.json#/components/resendOtp"
+            }
+        },
+        "/auth/verifyOtp": {
+            "post": {
+                "$ref": "././user/auth_api/authApiPath.json#/components/verifyOtp"
+            }
+        },
+        "/auth/signup": {
+            "post": {
+                "$ref": "././user/auth_api/authApiPath.json#/components/signup"
+            }
+        },
+        "/auth/fetchAvatarList": {
+            "get": {
+                "$ref": "././user/auth_api/authApiPath.json#/components/fetchAvatarList"
+            }
+        },
+        "/profile": {
+            "get": {
+                "$ref": "././user/profile_api/profileApiPath.json#/components/profileDetail"
+            }
+        },
+        "/profile/name": {
+            "put": {
+                "$ref": "././user/profile_api/profileApiPath.json#/components/userName"
+            }
+        },
+        "/profile/profileImage": {
+            "put": {
+                "$ref": "././user/profile_api/profileApiPath.json#/components/profileImage"
+            }
+        },
+        "/profile/changePassword": {
+            "put": {
+                "$ref": "././user/profile_api/profileApiPath.json#/components/password"
+            }
+        },      
+        "/auth/login": {
+            "post": {
+                "$ref": "././user/auth_api/authApiPath.json#/components/login"
+            }
+        },
+        "/auth/forgotPassword": {
+            "post": {
+                "$ref": "././user/auth_api/authApiPath.json#/components/forgotPassword"
+            }
+        },
+        "/auth/resetPassword": {
+            "post": {
+                "$ref": "././user/auth_api/authApiPath.json#/components/resetPassword"
+            }
+        }
+    },
+    "tags": {
+        "$ref": "././global_common_components.json"
+    },
+    "components": {
+        "securitySchemes": {
+            "ApiKeyAuth": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "api-key",
+                "description": "Example value: 9rsjkUhKPMP2OUE48K-xu2Ke&EerPy5YZ%AZ?S1OT+u?$Sd?JwJ17e&&moCN(=Ui+ONfFoTirEkny"
+            },
+            "DeviceId": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "device-id",
+                "description": "Example value: 12345"
+            },
+            "DeviceType": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "device-type",
+                "description": "Example value: (1:android, 2:ios, 3:web)"
+            },
+            "DeviceToken": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "device-token",
+                "description": "Example value: abcxyz"
+            },
+            "AccessToken": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "access-token",
+                "description": "Example value: Get {token} from Login & Signup API"
+            }
+        }
+    }
+}

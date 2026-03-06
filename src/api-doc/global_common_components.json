@@ -1,0 +1,12 @@
+{
+  "tags": [
+    {
+      "name": "User-Auth",
+      "description": "This is user auth module."
+    },
+    {
+			"name": "User-Profile",
+			"description": "This is user profile module."
+		}
+  ]
+}
